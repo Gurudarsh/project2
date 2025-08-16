@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RecipeVerse 🍲</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      color: #2c3e50;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+      color: #e74c3c;
+    }
+
+    h3 {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #34495e;
+    }
+
+    a {
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: #2980b9;
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background-color: #ecf0f1;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a:hover {
+      background-color: #3498db;
+      color: white;
+    }
+
+    hr {
+      margin-top: 20px;
+      border: 0;
+      border-top: 1px solid #bdc3c7;
+      width: 80%;
+      margin-bottom: 30px;
+    }
+
+    p {
+      margin-top: 30px;
+      font-size: 1rem;
+      color: #7f8c8d;
+    }
+
+    .logged-in {
+      margin-top: 50px;
+    }
+
+    .not-logged-in {
+      margin-top: 50px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to RecipeVerse 🍲</h1>
+
+  <% if (!loggedIn) { %>
+    <!-- Not logged in -->
+    <a href="/login">🔐 Login</a> |
+    <a href="/register">📝 Register</a>
+
+    <hr>
+    <h3>What do you want to do?</h3>
+    <a href="/login">🔍 Search Recipes</a><br><br>
+    <a href="/login">📝 Upload a Recipe</a>
+    <a href="/my-recipes">Show My Recipes</a>
+
+
+    <p>Please log in or register to access recipes.</p>
+  <% } else { %>
+    <!-- Logged in -->
+    <div class="logged-in">
+      <h3>What do you want to do?</h3>
+      <a href="/recipes">🔍 Search Recipes</a><br><br>
+      <a href="/recipes/new">📝 Upload a Recipe</a><br><br>
+      <a href="/my-recipes">Show My Recipes</a>
+      <a href="/logout">🚪 Logout</a>
+    </div>
+  <% } %>
+</body>
+</html>
